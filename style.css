@@ -1,0 +1,184 @@
+ /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background */
+body {
+    font-family: Arial, sans-serif;
+    background: url("https://images.unsplash.com/photo-1508780709619-79562169bc64") no-repeat center center/cover;
+    min-height: 100vh;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+/* LOGIN PAGE CENTER */
+#loginPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    color: white;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Inputs */
+.card input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* Button */
+.card button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+    background: #007bff;
+    color: white;
+}
+
+/* MOVIE PAGE */
+#moviePage {
+    display: none;
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+/* Search bar */
+#searchInput {
+    width: 60%;
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* Movie grid */
+#movieList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    list-style: none;
+    padding: 20px;
+}
+
+/* Movie card */
+/* Movie Card */
+.movie-card {
+    position: relative;
+    background: #111;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+
+    transform: scale(1);
+    transition: all 0.4s ease;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* Poster Image */
+.movie-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Gradient overlay */
+.movie-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+/* Movie Info */
+.movie-card h3,
+.movie-card p {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    color: white;
+    z-index: 2;
+    margin: 0;
+}
+
+/* Title */
+.movie-card h3 {
+    bottom: 40px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Year */
+.movie-card p {
+    bottom: 15px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* Hover Effects */
+.movie-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+}
+
+/* Zoom image on hover */
+.movie-card:hover img {
+    transform: scale(1.2);
+}
+/* Image */
+.movie-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* Text inside card */
+.movie-card h3 {
+    color: red;
+    margin: 10px 0;
+}
+
+.movie-card p {
+    color: black;
+}
